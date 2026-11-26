@@ -9,7 +9,7 @@ End-to-end exploratory analysis, meteorological regime clustering, and machine-l
 Air pollution across eastern India's Indo-Gangetic Plain and industrial corridors exhibits strong seasonal, diurnal, and meteorological dynamics. This project builds a **leakage-free, reproducible data science and forecasting pipeline** on **973,177 hourly station-records** (649,863 quality-controlled PM2.5 hours) from 99 annual WBPCB CSV archives (2015–2024) and 18 multi-block CPCB portal Excel exports (Jan–Jun 2025).
 
 ### ✨ Key Highlights
-- **Unified Multi-Format Ingestion & Physics-Based QC:** Parses both hourly CSVs and two-block CPCB `.xlsx` exports; flags out-of-range readings, stuck flat-line sensors (≥ 12 consecutive identical hours), and physically inconsistent `PM2.5 > 1.1 × PM10` pairs **without** clipping real winter smog or festival pollution spikes.
+- **Unified Multi-Format Ingestion & Two-Stage Anomaly Handling (Physics QC + Season-Aware Log-IQR):** Parses both hourly CSVs and two-block CPCB `.xlsx` exports; combines **physics-based QC** (analyzer bounds, ≥ 12h flat-line sensor detection, `PM2.5 ≤ 1.1 × PM10` consistency) with **season-grouped `log(1 + x)` residual IQR clipping** fit strictly on the `< 2023` training split (applied only to skewed training predictor features, excluding zero-inflated rainfall `RF`, and never clipping `y_test`) — preserving genuine winter smog spikes that naive global IQR would cap at `152 µg/m³`.
 - **Zero Data Leakage:** Enforces a strict chronological split (**Train `< 2023` · Validation `2023` · Test `2024` · Future Hold-out `Jan–Jun 2025`**). Short time-aware interpolation (`≤ 3 h`, inside gaps only) is applied per station to predictor features only — target `PM2.5` is never interpolated.
 - **Circular & Cyclical Feature Engineering:** Encodes wind direction into vector components (`WD_sin`, `WD_cos`) for mathematically valid averaging, adds cyclical `hour` and `day-of-year` encodings, and computes past-only 24-hour rolling meteorology (`RF_24h`, `WS_24h`, `RH_24h`, `AT_24h`).
 - **Meteorological Regime Clustering:** Groups stations by daily Spearman `PM2.5`–meteorology correlations using median imputation for missing sensors and silhouette-selected K-Means (`k = 2`), visualized via PCA and an interactive Plotly map.
@@ -38,7 +38,12 @@ Air-Quality-project/
 
 ---
 
-## 📊 Key Exploratory Findings
+## 📊 Key Exploratory & Preprocessing Findings
+
+### 0. Anomaly Handling Ablation: Naive Global IQR vs. Season-Grouped `log(1 + x)` Residual IQR
+Standard global `1.5 × IQR` clipping fails on skewed environmental data: it caps `PM2.5` at **152.0 µg/m³** (erasing **48.6%** of Very Poor/Severe `> 120 µg/m³` hours and **100% of Severe `> 250 µg/m³` smog episodes**) and wipes all **40,347 rainy hours** to `0.0 mm` (`Q1 = Q3 = 0`). Instead, pairing physics-based QC with **station × month `log(1 + x)` residual IQR** (fit strictly on `< 2023` training data, excluding zero-inflated `RF`, and never touching `y_test`) adapts dynamically across seasons and cuts severe-smog (`> 150 µg/m³`) prediction error while keeping real extremes intact:
+
+![IQR Ablation](results/figures/01b_iqr_ablation.png)
 
 ### 1. Long-Term Trends & COVID-19 Impact (11 Long-Record Stations)
 Across the 11 core stations with ≥ 5 years of high-coverage data, mean `PM2.5` declined from **68.9 µg/m³** (Pre-COVID, 2017–Mar 2020) to **51.0 µg/m³** (During COVID) and **49.0 µg/m³** (Post-COVID, 2022–2024), though annual averages at every station remain above India's annual NAAQS (40 µg/m³) and the WHO guideline (5 µg/m³).
