@@ -1,0 +1,12 @@
+# Raw station exports (place WBPCB/CPCB CSV & XLSX files in data/raw/ to re-run from scratch)
+data/raw/
+
+# Python / Jupyter
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

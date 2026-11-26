@@ -1,0 +1,17 @@
+label,cluster,site_id,station,city,latitude,longitude,coords_approximate,mean_PM2.5
+Ballygunge (Kolkata),0,5238,Ballygunge,Kolkata,22.537,88.363,yes,54.19466252232789
+Belur Math (Howrah),0,5101,Belur Math,Howrah,22.632,88.353,yes,47.19018470015042
+Bidhannagar (Kolkata),0,5129,Bidhannagar,Kolkata,22.586,88.41,yes,47.01624096804635
+Botanical Garden (Howrah),0,5989,Botanical Garden,Howrah,22.559,88.289,yes,51.25237507788162
+Fort William (Kolkata),0,5110,Fort William,Kolkata,22.556,88.342,yes,48.66731139864963
+Ghusuri (Howrah),0,274,Ghusuri,Howrah,22.612,88.348,yes,71.16226672696432
+Jadavpur (Kolkata),0,5111,Jadavpur,Kolkata,22.5,88.369,yes,49.30446080236149
+Mahishkapur Road B-Zone (Durgapur),1,6008,Mahishkapur Road B-Zone,Durgapur,23.545,87.327,yes,64.77009263409532
+PCBL Residential Complex (Durgapur),1,5983,PCBL Residential Complex,Durgapur,23.52,87.299,yes,66.14447829240493
+Padmapukur (Howrah),0,1416,Padmapukur,Howrah,22.568,88.283,yes,58.00472957202629
+Priyambada Housing Estate (Haldia),1,300,Priyambada Housing Estate,Haldia,22.058,88.07,yes,35.48995587650195
+Rabindra Bharati University (Kolkata),0,296,Rabindra Bharati University,Kolkata,22.627,88.38,yes,64.95428649432321
+Rabindra Sarobar (Kolkata),0,5126,Rabindra Sarobar,Kolkata,22.512,88.364,yes,40.79022199782667
+SVSPA Campus (Barrackpore),1,5959,SVSPA Campus,Barrackpore,22.766,88.377,yes,59.196353776772725
+Victoria (Kolkata),0,309,Victoria,Kolkata,22.545,88.343,yes,52.5214016744647
+Ward-32 Bapupara (Siliguri),0,1419,Ward-32 Bapupara,Siliguri,26.688,88.413,yes,49.08087411111472
